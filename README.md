@@ -9,7 +9,7 @@
 - Gemini API 키 ([Google AI Studio](https://aistudio.google.com/))
 - Serper API 키 ([serper.dev](https://serper.dev/))
 
-## 설치
+## 최초 설치
 
 ```bash
 git clone https://github.com/nimowa03/ai_nostalgia.git
@@ -26,31 +26,37 @@ GOOGLE_API_KEY=your_gemini_api_key
 SERPER_API_KEY=your_serper_api_key
 ```
 
-### Claude Code 스킬 설치
+### 스킬 링크 설정
 
-`/ep` 커맨드를 사용하려면 스킬 파일을 Claude Code 설정 디렉토리에 복사해야 합니다.
+`/ep` 커맨드가 작동하려면 프로젝트 내 `.claude/skills/ep/`를 Claude Code가 읽는 `~/.claude/skills/ep/`로 연결해야 합니다. **링크 방식을 사용하면 `git pull` 시 스킬도 자동 업데이트됩니다.**
 
-**Windows:**
+**Windows (Junction — 관리자 권한 불필요):**
+```cmd
+:: 기존 스킬 폴더가 있으면 먼저 삭제
+rmdir /S /Q %USERPROFILE%\.claude\skills\ep 2>nul
+mklink /J %USERPROFILE%\.claude\skills\ep %CD%\.claude\skills\ep
+```
+
+**Mac/Linux (심볼릭 링크):**
 ```bash
-xcopy /E /I .claude\skills\ep %USERPROFILE%\.claude\skills\ep
+rm -rf ~/.claude/skills/ep
+ln -s "$(pwd)/.claude/skills/ep" ~/.claude/skills/ep
 ```
 
-**Mac/Linux:**
+> 링크가 안 되는 환경이면 복사로 대체 (단, pull 후 매번 다시 복사 필요):
+> ```bash
+> cp -r .claude/skills/ep ~/.claude/skills/ep
+> ```
+
+## 업데이트 받기 (협업자)
+
 ```bash
-cp -r .claude/skills/ep ~/.claude/skills/ep
+git pull origin master
 ```
 
-스킬 구조:
-```
-~/.claude/skills/ep/
-├── SKILL.md                    # 파이프라인 오케스트레이션
-└── references/
-    ├── copywriting.md          # 대본 가이드 (WHY 원칙, PSP 텐션)
-    ├── golden-sample.md        # 골든 샘플 (EP10)
-    ├── image-prompts.md        # 이미지 프롬프트 가이드
-    ├── research.md             # 리서치 가이드
-    └── caption.md              # 캡션 가이드
-```
+- 스크립트, 템플릿, config → 자동 업데이트
+- 스킬 (SKILL.md, copywriting.md 등) → **링크 설정 했으면 자동 업데이트**, 복사 방식이면 다시 복사
+- `.env` → 각자 로컬에만 존재 (git에 포함 안 됨)
 
 ## 사용법
 
@@ -77,10 +83,28 @@ cp -r .claude/skills/ep ~/.claude/skills/ep
 | `/ep images --only 3,5` | 특정 장 이미지만 재생성 |
 | `/ep render` | 렌더링~아카이브만 |
 
+## 작업 흐름 (메인테이너 → 협업자)
+
+```
+메인테이너 (nimowa03)          협업자
+─────────────────────         ──────────────
+스킬/스크립트 수정
+  ↓
+git push origin master   →   git pull origin master
+                              ↓
+                         스킬 자동 반영 (링크 설정 시)
+                         스크립트/템플릿 자동 반영
+                              ↓
+                         /ep "주제" --cover 파일명
+                              ↓
+                         카드뉴스 생성
+```
+
 ## 디렉토리 구조
 
 ```
 nostalgia/
+├── .claude/skills/ep/     # 스킬 파일 (git 추적, ~/.claude/에 링크)
 ├── assets/
 │   ├── brand/             # 마스코트 이미지
 │   └── covers/            # 커버 원본 이미지
