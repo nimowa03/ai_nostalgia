@@ -51,7 +51,7 @@ ln -s "$(pwd)/.claude/skills/ep" ~/.claude/skills/ep
 ## 업데이트 받기 (협업자)
 
 ```bash
-git pull origin master
+git pull origin main
 ```
 
 - 스크립트, 템플릿, config → 자동 업데이트
@@ -90,7 +90,7 @@ git pull origin master
 ─────────────────────         ──────────────
 스킬/스크립트 수정
   ↓
-git push origin master   →   git pull origin master
+git push origin main   →   git pull origin main
                               ↓
                          스킬 자동 반영 (링크 설정 시)
                          스크립트/템플릿 자동 반영
