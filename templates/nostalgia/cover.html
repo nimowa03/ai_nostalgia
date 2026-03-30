@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 1080px; height: 1350px; overflow: hidden;
+  font-family: 'Pretendard', sans-serif;
+  background: #1A1A1A; color: #FFFFFF;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px;
+  padding-top: 500px;
+  word-break: keep-all;
+}
+.highlight { background: linear-gradient(to top, {{accent_color}}55 40%, transparent 40%); padding: 0 4px; }
+.bg-image {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.account {
+  position: absolute; top: 48px; left: 60px;
+  font-size: 22px; font-weight: 500; color: #777;
+  display: flex; align-items: center; gap: 8px;
+  z-index: 2;
+}
+.subtext {
+  font-size: 30px; font-weight: 500; color: #FFFFFF;
+  margin-bottom: 20px; line-height: 1.5;
+  position: relative; z-index: 2;
+}
+.headline {
+  font-size: 68px; font-weight: 800; line-height: 1.3;
+  margin-bottom: 40px;
+  position: relative; z-index: 2;
+}
+</style>
+</head>
+<body>
+  <img class="bg-image" src="{{image_url}}" alt="">
+  <div class="account">{{account_name}}</div>
+  <p class="subtext">{{subtext}}</p>
+  <h1 class="headline">{{headline}}</h1>
+</body>
+</html>

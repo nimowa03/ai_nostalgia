@@ -1,0 +1,19 @@
+{
+  "brand": "AI 노스탤지어",
+  "instagram": "ai_nostalgia",
+  "defaults": {
+    "slide_count": 8,
+    "template": "nostalgia",
+    "dimensions": {
+      "width": 1080,
+      "height": 1350
+    }
+  },
+  "templates": {
+    "nostalgia": {
+      "description": "노스탤지어 브랜드 커스텀",
+      "accent_color": "#7A9CC6",
+      "background": "light-gray"
+    }
+  }
+}

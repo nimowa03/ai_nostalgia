@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 1080px; height: 1350px; overflow: hidden;
+  font-family: 'Pretendard', sans-serif;
+  background: #1A1A1A; color: #FFFFFF;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px;
+  padding-top: 550px;
+  word-break: keep-all;
+}
+.highlight { background: linear-gradient(to top, {{accent_color}}55 40%, transparent 40%); padding: 0 4px; }
+.account {
+  z-index: 2;
+  position: absolute; top: 48px; left: 60px;
+  font-size: 22px; font-weight: 500; color: #777;
+  display: flex; align-items: center; gap: 8px;
+}
+.slide-num {
+  z-index: 2;
+  position: absolute; top: 48px; right: 60px;
+  font-size: 20px; font-weight: 600; color: #555;
+}
+.badge {
+  display: inline-block;
+  background: {{accent_color}};
+  color: #fff;
+  font-size: 20px; font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 40px;
+  margin-bottom: 24px;
+  position: relative; z-index: 2;
+}
+.headline {
+  position: relative; z-index: 2;
+  font-size: 52px; font-weight: 800; line-height: 1.3;
+  margin-bottom: 28px;
+}
+.body {
+  position: relative; z-index: 2;
+  font-size: 30px; font-weight: 400; line-height: 1.7;
+  color: #DDD; margin-bottom: 20px;
+}
+.subtext {
+  font-size: 22px; font-weight: 400; color: #777;
+  line-height: 1.6;
+  position: relative; z-index: 2;
+}
+.slide-image {
+  position: absolute;
+  top: 140px; left: 50%;
+  transform: translateX(-50%);
+  max-width: 1080px;
+  max-height: 650px;
+  object-fit: contain;
+  z-index: 0;
+}
+</style>
+</head>
+<body>
+  <div class="account">{{account_name}}</div>
+  <span class="slide-num">{{slide_number}} / {{total_slides}}</span>
+  <img class="slide-image" src="{{image_url}}" alt="">
+  <div><span class="badge">{{badge_text}}</span></div>
+  <h2 class="headline">{{headline}}</h2>
+  <p class="body">{{body}}</p>
+  <p class="subtext">{{subtext}}</p>
+</body>
+</html>

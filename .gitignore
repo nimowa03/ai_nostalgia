@@ -1,0 +1,7 @@
+node_modules/
+output/
+images/
+.env
+.DS_Store
+Thumbs.db
+sample-output/

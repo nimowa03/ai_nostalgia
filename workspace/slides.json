@@ -1,0 +1,56 @@
+[
+  {
+    "type": "cover",
+    "headline": "깡통맥이 실리콘밸리에서\n<span class='highlight'>동난 거 알아?</span>",
+    "subtext": "EP.12 맥미니 보조PC 시대 ↔ 실리콘밸리 AI 개발 머신",
+    "image_url": "images/macmini_gradient.png"
+  },
+  {
+    "type": "content",
+    "headline": "거실 TV 옆에 놓던\n그 작은 맥, 기억나요?",
+    "body": "2005년, 애플이 가장 싼 맥을 내놨습니다. 키보드도 마우스도 없이 본체만 $499. 맥이 궁금해서, 혹은 거실에 작은 컴퓨터가 필요해서 샀던 사람이 많았습니다. 그게 맥미니의 전부였습니다."
+  },
+  {
+    "type": "content-stat",
+    "headline": "20년 동안 변한 건\n아무것도 없었습니다",
+    "emphasis": "$499",
+    "body": "2005년에도, 2024년에도 시작 가격은 같습니다. 작고 저렴한 보조 컴퓨터 — 20년간 그 이미지는 그대로였습니다. 그런데 세상이 먼저 달라지기 시작했습니다."
+  },
+  {
+    "type": "content-badge",
+    "badge_text": "GPU 서버 시대",
+    "headline": "AI를 돌리려면\n서버가 필요합니다",
+    "body": "AI를 학습시키고 실행하려면 수천만 원짜리 GPU 서버가 필수입니다. 클라우드 비용은 시간당 수만 원. 맥미니 같은 소형 컴퓨터로 AI를 돌린다는 건 누구도 상상하지 못했습니다.",
+    "subtext": "\"맥미니로 AI? 말도 안 됩니다\" — 그게 업계의 상식이었습니다"
+  },
+  {
+    "type": "content-split",
+    "headline": "그런데 개발자들이\n맥미니를 선택했습니다",
+    "left_title": "GPU 서버",
+    "left_body": "수천만 원 투자\n매달 수백만 원 유지비\n설치만 몇 주",
+    "right_title": "맥미니 M4",
+    "right_body": "$499로 바로 시작\nAI 작업 공간이 하나로 통합\n전기세 거의 없음",
+    "subtext": "비결은 의외였습니다 — 맥미니의 메모리 구조가 우연히 AI에 딱 맞았습니다"
+  },
+  {
+    "type": "content-bigdata",
+    "headline": "GPU 서버 한 달 비용으로\n맥미니를 살 수 있습니다",
+    "bigdata_number": "$499",
+    "bigdata_unit": "일회성",
+    "body": "GPU 클라우드 서버를 하루 종일 돌리면 한 달에 수백만 원입니다. 맥미니는 한 번 사면 끝. 2026년 초, 실리콘밸리에서 맥미니 품귀 현상이 벌어졌습니다.",
+    "subtext": "한국경제 보도 — \"실리콘밸리에서 맥미니가 동났다\" (2026.01)"
+  },
+  {
+    "type": "content-highlight",
+    "headline": "20년간의 단점이\n무기가 된 순간",
+    "emphasis": "기술이 바뀐 게 아니라\n시대가 가치를 바꿨습니다",
+    "body": "작고 저렴하다는 건 늘 약점이었습니다. 그런데 AI 시대가 되자, 바로 그 특성이 가장 큰 강점이 됐습니다. 달라진 건 맥미니가 아니라 세상이었습니다.",
+    "subtext": "때로는 시대가 먼저 당신의 가치를 발견합니다"
+  },
+  {
+    "type": "cta",
+    "headline": "익숙한 과거로 시작해\nAI의 오늘을 전합니다",
+    "image_url": "assets/brand/POLPOLP.png",
+    "cta_text": "팔로우하기"
+  }
+]

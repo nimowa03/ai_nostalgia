@@ -1,0 +1,18 @@
+{
+  "name": "ai-nostalgia-cardnews",
+  "version": "1.0.0",
+  "description": "AI 노스탤지어 Instagram 카드뉴스 자동 생성",
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "generate-images": "node scripts/generate-images.js",
+    "render": "node scripts/render.js",
+    "search": "node scripts/serper-search.js",
+    "search:news": "node scripts/serper-search.js --type news",
+    "search:images": "node scripts/serper-search.js --type images"
+  },
+  "dependencies": {
+    "@google/genai": "^1.46.0",
+    "puppeteer": "^24.0.0",
+    "sharp": "^0.34.5"
+  }
+}
