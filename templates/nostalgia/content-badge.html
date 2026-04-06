@@ -8,7 +8,7 @@
 body {
   width: 1080px; height: 1350px; overflow: hidden;
   font-family: 'Pretendard', sans-serif;
-  background: #1A1A1A; color: #FFFFFF;
+  background: {{theme_bg}}; color: {{theme_text}};
   display: flex; flex-direction: column; justify-content: center;
   padding: 60px;
   padding-top: 550px;
@@ -18,13 +18,13 @@ body {
 .account {
   z-index: 2;
   position: absolute; top: 48px; left: 60px;
-  font-size: 22px; font-weight: 500; color: #777;
+  font-size: 22px; font-weight: 500; color: {{theme_text_tertiary}};
   display: flex; align-items: center; gap: 8px;
 }
 .slide-num {
   z-index: 2;
   position: absolute; top: 48px; right: 60px;
-  font-size: 20px; font-weight: 600; color: #555;
+  font-size: 20px; font-weight: 600; color: {{theme_text_meta}};
 }
 .badge {
   display: inline-block;
@@ -44,10 +44,11 @@ body {
 .body {
   position: relative; z-index: 2;
   font-size: 30px; font-weight: 400; line-height: 1.7;
-  color: #DDD; margin-bottom: 20px;
+  letter-spacing: -0.3px;
+  color: {{theme_text_secondary}}; margin-bottom: 20px;
 }
 .subtext {
-  font-size: 22px; font-weight: 400; color: #777;
+  font-size: 22px; font-weight: 400; color: {{theme_text_tertiary}};
   line-height: 1.6;
   position: relative; z-index: 2;
 }

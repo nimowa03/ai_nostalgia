@@ -63,7 +63,7 @@
   {
     "type": "cta",
     "headline": "익숙한 과거로 시작해\nAI의 오늘을 전합니다",
-    "image_url": "assets/brand/POLPOLP.png",
+    "image_url": "assets/brand/POLPOL.png",
     "cta_text": "팔로우하기"
   }
 ]

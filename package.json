@@ -6,6 +6,7 @@
     "generate": "node scripts/generate.js",
     "generate-images": "node scripts/generate-images.js",
     "render": "node scripts/render.js",
+    "audit": "node scripts/audit-readability.js",
     "search": "node scripts/serper-search.js",
     "search:news": "node scripts/serper-search.js --type news",
     "search:images": "node scripts/serper-search.js --type images"

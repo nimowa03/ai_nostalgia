@@ -1,56 +1,56 @@
 [
   {
     "type": "cover",
-    "headline": "깡통맥이 실리콘밸리에서\n<span class='highlight'>동난 거 알아?</span>",
-    "subtext": "EP.12 맥미니 보조PC 시대 ↔ 실리콘밸리 AI 개발 머신",
-    "image_url": "images/macmini_gradient.png"
+    "headline": "게임만 만들던 회사가\n<span class='highlight'>AI 국가대표</span>가 됐습니다",
+    "subtext": "EP.15 NC AI 개발 역사 ↔ AI 국가대표 선정",
+    "image_url": "images/nc_gradient.png"
   },
   {
     "type": "content",
-    "headline": "거실 TV 옆에 놓던\n그 작은 맥, 기억나요?",
-    "body": "2005년, 애플이 가장 싼 맥을 내놨습니다. 키보드도 마우스도 없이 본체만 $499. 맥이 궁금해서, 혹은 거실에 작은 컴퓨터가 필요해서 샀던 사람이 많았습니다. 그게 맥미니의 전부였습니다."
+    "headline": "2011년, 게임회사 안에\nAI 연구소가 생겼습니다",
+    "body": "ChatGPT가 나오기 11년 전, 엔씨소프트가 사내에 AI 연구 조직을 만들었습니다. 게임회사가 AI를? 업계에서는 고개를 갸웃했습니다."
   },
   {
     "type": "content-stat",
-    "headline": "20년 동안 변한 건\n아무것도 없었습니다",
-    "emphasis": "$499",
-    "body": "2005년에도, 2024년에도 시작 가격은 같습니다. 작고 저렴한 보조 컴퓨터 — 20년간 그 이미지는 그대로였습니다. 그런데 세상이 먼저 달라지기 시작했습니다."
+    "headline": "아무도 안 하던 시절,\n혼자 쌓아온 시간",
+    "emphasis": "14년",
+    "body": "엔씨소프트가 AI에 투자한 햇수입니다. 2016년 AI센터를 세우고, 게임 NPC에 강화학습을 붙이고, 한국어를 이해하는 AI를 직접 만들었습니다."
   },
   {
     "type": "content-badge",
-    "badge_text": "GPU 서버 시대",
-    "headline": "AI를 돌리려면\n서버가 필요합니다",
-    "body": "AI를 학습시키고 실행하려면 수천만 원짜리 GPU 서버가 필수입니다. 클라우드 비용은 시간당 수만 원. 맥미니 같은 소형 컴퓨터로 AI를 돌린다는 건 누구도 상상하지 못했습니다.",
-    "subtext": "\"맥미니로 AI? 말도 안 됩니다\" — 그게 업계의 상식이었습니다"
+    "badge_text": "2023년 8월",
+    "headline": "게임사 최초로\n자체 AI를 공개했습니다",
+    "body": "이름은 VARCO. 한국어를 이해하는 대규모 언어모델을 게임회사가 직접 만들어 세상에 내놓았습니다. AWS 글로벌 플랫폼에도 입점했습니다.",
+    "subtext": "\"게임 챗봇이나 만들겠지\" — 그게 당시의 반응이었습니다"
   },
   {
     "type": "content-split",
-    "headline": "그런데 개발자들이\n맥미니를 선택했습니다",
-    "left_title": "GPU 서버",
-    "left_body": "수천만 원 투자\n매달 수백만 원 유지비\n설치만 몇 주",
-    "right_title": "맥미니 M4",
-    "right_body": "$499로 바로 시작\nAI 작업 공간이 하나로 통합\n전기세 거의 없음",
-    "subtext": "비결은 의외였습니다 — 맥미니의 메모리 구조가 우연히 AI에 딱 맞았습니다"
+    "headline": "그런데 VARCO는\n게임 밖으로 나갔습니다",
+    "left_title": "예상",
+    "left_body": "게임 NPC 대화용\n사내 도구 수준\n업계 관심 없음",
+    "right_title": "현실",
+    "right_body": "한국어 추론 동급 1위\n교육·금융·국방 확장\n국가 프로젝트 참여",
+    "subtext": "게임에서 시작한 기술이 산업 전체로 퍼지기 시작했습니다"
   },
   {
     "type": "content-bigdata",
-    "headline": "GPU 서버 한 달 비용으로\n맥미니를 살 수 있습니다",
-    "bigdata_number": "$499",
-    "bigdata_unit": "일회성",
-    "body": "GPU 클라우드 서버를 하루 종일 돌리면 한 달에 수백만 원입니다. 맥미니는 한 번 사면 끝. 2026년 초, 실리콘밸리에서 맥미니 품귀 현상이 벌어졌습니다.",
-    "subtext": "한국경제 보도 — \"실리콘밸리에서 맥미니가 동났다\" (2026.01)"
+    "headline": "네이버, SKT와 나란히\n국가대표로 뽑혔습니다",
+    "bigdata_number": "5",
+    "bigdata_unit": "개사",
+    "body": "2025년 8월, 정부가 선정한 '독자AI 국가대표' 기업입니다. 54개 기관이 뭉친 컨소시엄의 기술 총괄을 맡았습니다. 유일한 게임회사 출신입니다.",
+    "subtext": "네이버클라우드 · SK텔레콤 · 업스테이지 · LG AI연구원 · NC AI"
   },
   {
     "type": "content-highlight",
-    "headline": "20년간의 단점이\n무기가 된 순간",
-    "emphasis": "기술이 바뀐 게 아니라\n시대가 가치를 바꿨습니다",
-    "body": "작고 저렴하다는 건 늘 약점이었습니다. 그런데 AI 시대가 되자, 바로 그 특성이 가장 큰 강점이 됐습니다. 달라진 건 맥미니가 아니라 세상이었습니다.",
-    "subtext": "때로는 시대가 먼저 당신의 가치를 발견합니다"
+    "headline": "유행이 아니라\n뚝심이 자리를 만듭니다",
+    "emphasis": "남들이 안 할 때 시작한\n14년이 위치를 만들었습니다",
+    "body": "AI 열풍이 불기 한참 전부터 묵묵히 쌓아온 기술이 결국 게임을 넘어 국가 인프라의 핵심이 됐습니다.",
+    "subtext": "본업에서 쌓은 기술이 예상 밖의 무대에서 빛났습니다"
   },
   {
     "type": "cta",
-    "headline": "익숙한 과거로 시작해\nAI의 오늘을 전합니다",
-    "image_url": "assets/brand/POLPOLP.png",
+    "headline": "익숙한 <span style='color:#888888'>과거</span>로 시작해\nAI의 <span style='color:#7A9CC6'>오늘</span>을 전합니다",
+    "image_url": "assets/brand/POLPOL.png",
     "cta_text": "팔로우하기"
   }
 ]

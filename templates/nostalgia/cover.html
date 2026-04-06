@@ -8,7 +8,7 @@
 body {
   width: 1080px; height: 1350px; overflow: hidden;
   font-family: 'Pretendard', sans-serif;
-  background: #1A1A1A; color: #FFFFFF;
+  background: {{theme_bg}}; color: #FFFFFF;
   display: flex; flex-direction: column; justify-content: center;
   padding: 60px;
   padding-top: 500px;
@@ -23,7 +23,7 @@ body {
 }
 .account {
   position: absolute; top: 48px; left: 60px;
-  font-size: 22px; font-weight: 500; color: #777;
+  font-size: 22px; font-weight: 500; color: #999;
   display: flex; align-items: center; gap: 8px;
   z-index: 2;
 }
@@ -37,11 +37,21 @@ body {
   margin-bottom: 40px;
   position: relative; z-index: 2;
 }
+.badge {
+  display: inline-block;
+  background: {{accent_color}};
+  color: #fff; font-size: 22px; font-weight: 700;
+  padding: 8px 24px; border-radius: 40px;
+  margin-bottom: 24px;
+  position: relative; z-index: 2;
+}
+.badge:empty { display: none; }
 </style>
 </head>
 <body>
   <img class="bg-image" src="{{image_url}}" alt="">
   <div class="account">{{account_name}}</div>
+  <span class="badge">{{badge_text}}</span>
   <p class="subtext">{{subtext}}</p>
   <h1 class="headline">{{headline}}</h1>
 </body>

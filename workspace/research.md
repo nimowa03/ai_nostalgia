@@ -1,42 +1,86 @@
-# 리서치: 맥미니 보조PC 취급 ↔ 실리콘밸리 AI 개발 머신
+# EP15 리서치: NC(엔씨소프트) AI 개발 역사 ↔ 현재 NC AI
 
-## "그때" — 맥미니 보조PC 시대
+## 그때 — NC의 AI 시작
 
-- 2005년 1월 스티브 잡스가 맥미니 발표. $499로 "가장 저렴한 맥" 포지셔닝. 키보드·마우스·모니터 미포함 "깡통맥" (출처: Apple Newsroom 2005.01.11)
-- 윈도우 사용자를 맥으로 끌어오는 "스위처(switcher)" 전략 기기. 잡스는 "BYODKM(Bring Your Own Display, Keyboard, Mouse)"라 표현 (출처: Daring Fireball 2005.01.16)
-- 2005년 $499는 2025년 물가로 약 $825 상당. 당시에도 "저가 맥"이었지만 절대적으로 싸진 않았음 (출처: Digital Trends 2025.01.10)
-- 실사용에서는 "보조 컴퓨터", "거실 HTPC", "입문용"으로 취급. 전문 작업용으로는 성능 부족하다는 인식 (출처: 교과서 속 클래식 2022.11.29)
-- 인텔 시절 맥미니는 GPU 성능이 특히 약해 게이밍·영상 편집에 부적합하다는 평가가 지배적이었음
-- 어떤 취급이었는지: "맥 생태계 입문용 저가 기기" — 메인 컴퓨터보다는 세컨드 PC·미디어 서버 용도
+### 타임라인
+- **2011년**: 엔씨소프트 내부에 AI 연구 조직 출범. 당시 게임회사가 AI 연구소를 만든다는 것은 업계에서 이례적 (출처: 디지털데일리, 더벨)
+- **2015년**: 국내 게임사 최초로 생성형 언어모델 연구팀(NLP팀) 구성 (출처: ZDNet)
+- **2016년**: AI센터 공식 설립 (출처: 나무위키 NC AI)
+- **2017년**: NLP랩을 NLP센터로 확대 개편 (출처: 잡코리아 기업분석)
 
-## "지금" — 맥미니 AI 개발 머신
+### 초기 AI 연구 분야
+- 게임 시나리오 기반 자연어 처리(NLP) 기술
+- 얼굴 모션 애니메이션 처리 기술
+- 감정형 음성합성 기술
+- 강화학습 기반 게임 AI (NPC)
+- 3D 비전 기반 로보틱스 연구
 
-- 2024년 11월 M4 맥미니 출시. $499(M4 16GB)~$1,399(M4 Pro 48GB). 20년 전 초대 맥미니와 같은 $499 시작가 유지 (출처: Apple, CNET 2024.11.07)
-- M4 Pro: 14코어 CPU, 20코어 GPU, 최대 64GB 유니파이드 메모리, 메모리 대역폭 273GB/s. 로컬 LLM 구동에 핵심인 메모리 대역폭에서 강점 (출처: Apple, talkingtechandaudio 2025.05.15)
-- 2026년 1월 한경 보도: "실리콘 밸리에서 맥미니가 동났다" — 오픈소스 AI 비서 '몰트봇'의 추천 하드웨어로 맥미니가 지목되며 품귀 현상 (출처: 네이트/한경 2026.01.31)
-- Ollama·LM Studio 등 로컬 LLM 프레임워크로 맥미니를 AI 서버로 활용하는 사례 급증. "16GB 맥미니로도 AI 파워하우스를 만들 수 있다" (출처: Medium/CodeToDeploy 2026.02.26)
-- 독일 인프라 전문 기업 infralovers: 맥미니를 사내 LLM 엔드포인트로 평가·도입. GPU 서버 대비 전력·비용 효율 높다고 결론 (출처: infralovers 2026.02.24)
-- LinkedIn에서 "맥미니 M4는 2026년 가장 과소평가된 AI 인프라"라는 포스트 화제 (출처: LinkedIn/Brandon Slicklein 2026.02.04)
-- 애플 공식: MLX 프레임워크로 맥에서 LLM 실험 지원, M5 Neural Engine 강화. "Apple Silicon이 로컬 AI에 조용한 강점" (출처: Apple ML Research 2025.11.19, XDA 2025.12.10)
-- macOS Tahoe 26.2: 여러 맥을 클러스터링해 AI 슈퍼컴퓨터로 만드는 기능 발표 (출처: Engadget 2025.11.18)
-- 통계: M4 맥미니 $499 vs NVIDIA A100 GPU 서버 시간당 $2~3 클라우드 비용. 24시간 로컬 구동 시 수개월 만에 맥미니 가격을 회수하는 가성비 (출처: HackerNoon 2025.08.12)
-- 핵심 변화: "가장 저렴한 입문용 맥" → "가장 가성비 좋은 AI 로컬 인프라"
+### 게임 AI 적용
+- **리니지 리마스터**: MMORPG 최초로 강화학습 기반 AI 콘텐츠 적용. 대규모 집단 전투에 강화학습을 적용한 첫 시도 (출처: NC PLAY)
+- **블레이드 앤 소울**: 1:1 PvP 콘텐츠 '비무'에 강화학습 AI 적용 (출처: SlideShare IGC 발표)
+- AI 용병 시스템: 스크립트 따라가는 게 아니라 캐릭터 상황에 맞춰 힐링 등 보조
 
-## 연결 포인트
-- 공통 본질: "작고 저렴한 컴퓨터"라는 정체성은 20년간 변하지 않았다. 달라진 건 세상 — AI 시대가 되자 "작고 저렴한" 게 오히려 강점이 됐다. 보조PC 취급받던 맥미니가, GPU 서버 비용에 지친 개발자들의 "메인 AI 머신"으로 재발견됐다.
+### 핵심 맥락
+- AI 열풍이 불기 **한참 전인 2011년**부터 시작 — ChatGPT(2022)보다 11년 앞섬
+- 게임회사가 AI를? 라는 시선 속에서 14년간 묵묵히 투자
+- "게임 챗봇만 만든다고?" 라는 편견이 오래 지속
 
-## 출처 목록
-- https://www.apple.com/newsroom/2005/01/11Apple-Introduces-Mac-mini/ — Apple (2005 출시)
-- https://daringfireball.net/2005/01/small_cheap_no_display — Daring Fireball (2005 리뷰)
-- https://www.digitaltrends.com/computing/apple-mac-mini-20th-anniversary/ — Digital Trends (20주년)
-- https://schoolclassical.tistory.com/85 — 교과서 속 클래식 (맥미니 역사)
-- https://www.cnet.com/tech/computing/m4-mac-mini-review-apples-littlest-mac-is-big-on-the-inside/ — CNET (M4 리뷰)
-- https://talkingtechandaudio.com/blog/m4-pro-mac-mini-still-worth-it/ — M4 Pro 스펙
-- https://news.nate.com/view/20260131n01997 — 네이트/한경 (실리콘밸리 품귀)
-- https://medium.com/codetodeploy/i-turned-my-16gb-mac-mini-into-an-ai-powerhouse — Medium (AI 활용)
-- https://www.infralovers.com/blog/2026-02-24-mac-mini-company-llm-endpoint/ — infralovers (기업 LLM)
-- https://www.linkedin.com/posts/brandon-slicklein-046798a1_ai-localllm-macmini-activity-7424799427455778816-jz3M — LinkedIn
-- https://machinelearning.apple.com/research/exploring-llms-mlx-m5 — Apple ML Research (MLX)
-- https://www.xda-developers.com/apple-sleeper-advantage-local-llms/ — XDA (애플 로컬 LLM 강점)
-- https://www.engadget.com/ai/you-can-turn-a-cluster-of-macs-into-an-ai-supercomputer-in-macos-tahoe-262-191500778.html — Engadget (맥 클러스터)
-- https://hackernoon.com/how-much-does-it-cost-to-self-host-ai-i-built-a-system-to-find-out — HackerNoon (비용 비교)
+---
+
+## 지금 — NC AI의 현재
+
+### 자회사 독립 (2025.02)
+- 2024년 10월: 물적 분할로 4개 자회사 신설 결정
+- 2025년 2월 1일: AI 전문 자회사 **'NC AI(엔씨에이아이)'** 공식 출범
+- 대표: 이연수 (2014년부터 엔씨 AI랩 재직)
+- 14년간의 사내 R&D 본부를 별도 법인으로 분리
+
+### VARCO — 자체 AI 브랜드
+VARCO = "Via AI, Realize your Creativity and Originality"
+
+**VARCO LLM** (대규모 언어모델):
+- 2023년 8월: 자체 개발 언어모델 VARCO LLM 최초 공개 (출처: NC PLAY)
+- 한국 게임사 최초 자체 개발 LLM
+- AWS Amazon SageMaker JumpStart 입점 (한국 최초)
+- 2024년 4월: 다국어 VARCO LLM 2.0 출시
+- 2024년 9월: Llama 기반 Llama-VARCO LLM 공개 — 동급(1000억 파라미터 이하) 모델 중 한국어 추론 1위 (Logickor 벤치마크)
+
+**VARCO Studio** (AI 플랫폼):
+- VARCO Art: 이미지 생성 AI (패션 특화 버전도 출시)
+- VARCO Text: 텍스트 생성·관리 (게임 시나리오, 세계관, 캐릭터)
+- VARCO Human: 디지털 휴먼 생성·편집·운용
+
+### 국가대표 AI 선정 (2025.08)
+- 과학기술정보통신부 **'독자AI 기초모형'** 프로젝트 국가대표 **5개사** 중 하나로 선정
+- 나머지 4개사: 네이버클라우드, 업스테이지, SK텔레콤, LG AI연구원
+- **NC AI 컨소시엄**: 54개 기관 참여 (ETRI, KAIST, 고려대, 서울대, 연세대, 포스코DX, 롯데이노베이트, NHN 등)
+- 게임회사 출신이 네이버, SKT와 어깨를 나란히 — 14년 투자의 결실
+- "게임을 넘어 국방까지" 청사진 공개 (출처: 디지털데일리 2025.09)
+
+### 사업 확장 방향
+- 교육: AI 맞춤 학습 서비스 (교육 기업과 MOU)
+- 금융/바이오: 도메인 특화 모델 협업
+- 국방: 국방 AI 적용 검토
+- 로보틱스: 3D 비전 기반 연구 지속
+
+---
+
+## 핵심 숫자
+
+| 항목 | 수치 |
+|------|------|
+| AI 연구 시작 | 2011년 (14년 전) |
+| AI센터 설립 | 2016년 |
+| 자회사 독립 | 2025년 2월 |
+| 국가대표 선정 | 2025년 8월 |
+| 컨소시엄 참여 기관 | 54개 |
+| 국가대표 AI 5개사 중 유일한 게임사 | NC AI |
+| VARCO LLM 한국어 추론 | 동급 1위 |
+
+---
+
+## 연결 포인트 (공통 본질)
+
+- 표면: "게임회사가 AI 국가대표가 됐다"
+- 본질: **"본업에서 쌓은 기술이 예상 밖의 무대에서 빛났다"** — 게임 AI를 만들려고 시작한 연구가 국가 AI 인프라의 핵심이 됨
+- 교훈: 유행을 따라간 게 아니라, 남들이 안 할 때 시작한 14년의 뚝심이 결국 위치를 만들었다

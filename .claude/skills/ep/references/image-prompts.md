@@ -4,8 +4,16 @@
 
 ## 표준 프롬프트 템플릿
 
+**테마에 따라 배경색이 달라진다.** `--theme` 옵션 또는 사용자 지정에 따라 아래 중 하나를 사용한다.
+
+**다크 모드 (기본)**:
 ```
 [주요 소재], minimalist vector illustration, clean lines, flat design with subtle gradients, soft shadows, professional tech style, muted purple and blue tones matching #7A9CC6, on #1A1A1A dark charcoal background, centered composition, single focal object, large negative space on top and bottom for text overlay, high legibility, simple composition, no text
+```
+
+**라이트 모드**:
+```
+[주요 소재], minimalist vector illustration, clean lines, flat design with subtle gradients, soft shadows, professional tech style, muted purple and blue tones matching #7A9CC6, on #F5F5F5 light gray background, centered composition, single focal object, large negative space on top and bottom for text overlay, high legibility, simple composition, no text
 ```
 
 ## [주요 소재] 작성 규칙
@@ -16,19 +24,31 @@
 - 슬라이드의 핵심 메시지를 **시각적 메타포**로 변환
 - 추상적 개념 → 구체적 오브젝트
 
-### 장별 소재 선택 패턴
+### 역할별 소재 선택 패턴
 
-| 장 | 소재 방향 | 예시 (EP10) |
-|----|----------|------------|
-| 2 | 과거 상징물 | a rocket launching (도전 선언) |
-| 3 | 규모/수치 상징 | a balance scale with gold coins (투자 규모) |
-| 4 | 전환점 상징 | a locked semiconductor chip (규제) |
-| 5 | 대비/변화 | a glowing lightbulb breaking through darkness (반전) |
-| 6 | 성과 상징 | a brain with neural network patterns (AI 성과) |
-| 7 | 교훈/인사이트 | a growing tree with tech roots (성장/혁신) |
+장 번호가 아닌 **역할** 기준. 8~10장 모두 동일하게 적용.
+
+#### 필수 역할
+
+| 역할 | 소재 방향 | 예시 (EP10) |
+|------|----------|------------|
+| 과거 배경 | 과거 상징물 | a rocket launching (도전 선언) |
+| 과거 규모 | 규모/수치 상징 | a balance scale with gold coins (투자 규모) |
+| 전환점 | 전환점 상징 | a locked semiconductor chip (규제) |
+| 현재 상황 | 대비/변화 | a glowing lightbulb breaking through darkness (반전) |
+| 현재 증거 | 성과 상징 | a brain with neural network patterns (AI 성과) |
+| 교훈 | 교훈/인사이트 | a growing tree with tech roots (성장/혁신) |
+
+#### 선택 역할 (9~10장)
+
+| 역할 | 소재 방향 | 예시 |
+|------|----------|------|
+| 과거 심화 (10장) | 추가 맥락/증거 상징 | a magnifying glass over documents (심층 분석) |
+| 브릿지 (9장) | 예상 vs 현실 대비 | a cracked crystal ball (빗나간 예측) |
+| 현재 심화 (10장) | 확장/응용 상징 | a network of connected nodes (확산) |
 
 ### 소재 선택 체크리스트
-- [ ] 8장 전체에서 소재가 다양한가? (같은 오브젝트 반복 금지)
+- [ ] 전체 장에서 소재가 다양한가? (같은 오브젝트 반복 금지)
 - [ ] 각 소재가 해당 슬라이드의 메시지와 연결되는가?
 - [ ] 소재가 너무 추상적이지 않은가? (단일 오브젝트로 표현 가능한가?)
 
@@ -63,9 +83,11 @@
 ### 한글 묘사 작성 원칙
 
 1. **"생성될 이미지"** 는 결과물을 구체적으로 그려준다:
-   - 기본 패턴: "어두운 차콜(#1A1A1A) 배경 위에 보라-파랑(#7A9CC6) 톤의 [오브젝트]가 중앙에 배치된 미니멀 벡터 일러스트"
+   - **다크 모드 패턴**: "어두운 차콜(#1A1A1A) 배경 위에 보라-파랑(#7A9CC6) 톤의 [오브젝트]가 중앙에 배치된 미니멀 벡터 일러스트"
+   - **라이트 모드 패턴**: "밝은 회색(#F5F5F5) 배경 위에 보라-파랑(#7A9CC6) 톤의 [오브젝트]가 중앙에 배치된 미니멀 벡터 일러스트"
    - 오브젝트의 형태, 동세, 분위기를 추가 묘사
-   - 예: "어두운 차콜 배경 위에 보라빛 톤의 로켓이 불꽃을 내뿜으며 위를 향해 발사되는 미니멀 벡터 일러스트. 그라데이션이 은은하게 적용된 플랫 디자인."
+   - 예(다크): "어두운 차콜 배경 위에 보라빛 톤의 로켓이 불꽃을 내뿜으며 위를 향해 발사되는 미니멀 벡터 일러스트. 그라데이션이 은은하게 적용된 플랫 디자인."
+   - 예(라이트): "밝은 회색 배경 위에 보라빛 톤의 로켓이 불꽃을 내뿜으며 위를 향해 발사되는 미니멀 벡터 일러스트. 그라데이션이 은은하게 적용된 플랫 디자인."
 
 2. **"왜 이 그림?"** 은 메시지와 시각의 연결을 설명한다:
    - "이 장은 [메시지]를 전달하는데, [오브젝트]가 [연결 이유]를 직관적으로 표현"
@@ -107,12 +129,12 @@ USE_FLASH=1 node scripts/generate-images.js
   "1": {"image_url": "", "source": "none"},
   "2": {"image_url": "images/slide_02.png", "source": "nanobanana-pro", "prompt": "a rocket launching into space"},
   "3": {"image_url": "images/slide_03.png", "source": "nanobanana-pro", "prompt": "a balance scale with gold coins"},
-  "8": {"image_url": "assets/brand/POLPOLP.png", "source": "fixed"}
+  "8": {"image_url": "assets/brand/POLPOL.png", "source": "fixed"}
 }
 ```
 
 - `source: "none"` → 이미지 생성 건너뜀
-- `source: "fixed"` → CTA 슬라이드 (assets/brand/POLPOLP.png 고정)
+- `source: "fixed"` → CTA 슬라이드 (assets/brand/POLPOL.png 고정)
 - `source: "nanobanana-pro"` → Gemini Pro로 생성
 - `prompt` 필드가 있으면 자동 추출 대신 이 프롬프트 사용
 
@@ -120,7 +142,9 @@ USE_FLASH=1 node scripts/generate-images.js
 
 커버(1장)에 사용자 실사 이미지를 넣을 경우:
 
-sharp로 아래→위 방향 #1A1A1A 그라데이션 오버레이:
+sharp로 아래→위 방향 테마 배경색 그라데이션 오버레이:
+- **다크 모드**: #1A1A1A 그라데이션
+- **라이트 모드**: #F5F5F5 그라데이션
 - 위쪽 35%: 원본 유지
 - 60% 지점: 50% 불투명도
 - 아래쪽: 100% 불투명도

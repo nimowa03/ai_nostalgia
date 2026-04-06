@@ -1,34 +1,10 @@
 {
-  "1": {
-    "image_url": "images/macmini_gradient.png",
-    "source": "user-provided"
-  },
-  "2": {
-    "image_url": "images/slide_02.png",
-    "source": "nanobanana-pro"
-  },
-  "3": {
-    "image_url": "images/slide_03.png",
-    "source": "nanobanana-pro"
-  },
-  "4": {
-    "image_url": "images/slide_04.png",
-    "source": "nanobanana-pro"
-  },
-  "5": {
-    "image_url": "images/slide_05.png",
-    "source": "nanobanana-pro"
-  },
-  "6": {
-    "image_url": "images/slide_06.png",
-    "source": "nanobanana-pro"
-  },
-  "7": {
-    "image_url": "images/slide_07.png",
-    "source": "nanobanana-pro"
-  },
-  "8": {
-    "image_url": "assets/brand/POLPOLP.png",
-    "source": "fixed"
-  }
+  "1": { "image_url": "assets/nc.png", "source": "fixed" },
+  "2": { "image_url": "", "source": "none" },
+  "3": { "image_url": "", "source": "none" },
+  "4": { "image_url": "", "source": "none" },
+  "5": { "image_url": "", "source": "none" },
+  "6": { "image_url": "", "source": "none" },
+  "7": { "image_url": "", "source": "none" },
+  "8": { "image_url": "assets/brand/POLPOL.png", "source": "fixed" }
 }
