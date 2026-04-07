@@ -57,7 +57,7 @@ function replacePlaceholders(html, data) {
 }
 
 async function renderSlides(slides, options) {
-  const { style, outputDir, accentColor, accountName, config } = options;
+  const { style, outputDir, accentColor, accountName, config, theme } = options;
   const totalSlides = slides.length;
   const { width, height } = config.defaults.dimensions;
 
@@ -74,8 +74,16 @@ async function renderSlides(slides, options) {
 
     const html = loadTemplate(style, type);
 
+    const themeData = {};
+    if (theme) {
+      for (const [k, v] of Object.entries(theme)) {
+        themeData[`theme_${k}`] = v;
+      }
+    }
+
     const data = {
       ...slide,
+      ...themeData,
       slide_number: slideNumber,
       total_slides: String(totalSlides),
       accent_color: accentColor,
@@ -84,6 +92,125 @@ async function renderSlides(slides, options) {
 
     const rendered = replacePlaceholders(html, data);
     await page.setContent(rendered, { waitUntil: "load", timeout: 10000 }).catch(() => {});
+
+    // 폰트 로딩 대기 후 문장 인식 자동 줄바꿈
+    await page.evaluate(() => document.fonts.ready);
+
+    // 문장 끝(. ! ?)에서 남은 공간 vs 다음 문장 폭을 비교:
+    //   fitRatio(남은 공간 / 다음 문장 폭) < 0.7 → 다음 문장을 새 줄로
+    //   fitRatio >= 0.7 → 이어 씀 (70% 이상 들어가면 자연스러움)
+    // 멀티패스: break 삽입 후 레이아웃이 바뀌므로 최대 3회 반복
+    // tempSpan은 bodyEl 안에 삽입하여 폰트 컨텍스트 일치시킴
+    for (let pass = 0; pass < 3; pass++) {
+      const changed = await page.evaluate(() => {
+        const bodyEl = document.querySelector('.body');
+        if (!bodyEl) return false;
+
+        const containerRect = bodyEl.getBoundingClientRect();
+        const containerWidth = containerRect.width;
+
+        const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let n;
+        while ((n = walker.nextNode())) textNodes.push(n);
+
+        const breaks = [];
+        for (const tNode of textNodes) {
+          const text = tNode.textContent;
+          for (let i = 0; i < text.length - 1; i++) {
+            // 문장 끝 감지: . ! ? 뒤에 공백이 올 때
+            // 단, 따옴표 안("..." '...')의 마침표/물음표는 건너뜀
+            // 따옴표 닫힌 직후(." ?" !')가 진짜 문장 경계
+            let punctEnd = i;
+            if (/[.!?]/.test(text[i]) && /["'"\u201D\u2019]/.test(text[i + 1])) {
+              // ." ?" !' 패턴 → 따옴표 닫힌 뒤가 문장 끝
+              if (i + 2 < text.length && text[i + 2] === ' ') {
+                punctEnd = i + 1; // 따옴표 위치를 끝으로
+              } else {
+                continue;
+              }
+            } else if (/[.!?]/.test(text[i]) && text[i + 1] === ' ') {
+              // 일반 마침표 + 공백
+              // 단, 따옴표 안이면 skip (ASCII "는 홀짝으로 판별)
+              const before = text.slice(0, i);
+              const asciiQuotes = (before.match(/"/g) || []).length;
+              const smartOpen = (before.match(/[\u201C]/g) || []).length;
+              const smartClose = (before.match(/[\u201D]/g) || []).length;
+              const inQuotes = (asciiQuotes % 2 === 1) || (smartOpen > smartClose);
+              if (inQuotes) continue; // 따옴표 안 → skip
+              punctEnd = i;
+            } else {
+              continue;
+            }
+
+            // 1) 문장 끝 위치 측정 (punctEnd = 마침표 또는 닫는 따옴표 위치)
+            const range = document.createRange();
+            range.setStart(tNode, punctEnd);
+            range.setEnd(tNode, punctEnd + 1);
+            const rects = range.getClientRects();
+            if (rects.length === 0) continue;
+            const charRect = rects[rects.length - 1];
+            const remainingWidth = containerRect.right - charRect.right;
+
+            // 이미 줄 시작 근처면 skip (남은 공간이 거의 전체 줄)
+            if (remainingWidth > containerWidth * 0.9) continue;
+
+            // 2) 다음 문장 폭 측정 (임시 span으로 한 줄 렌더링)
+            const nextText = text.slice(punctEnd + 2);
+            if (!nextText.trim()) continue;
+            const nextEnd = nextText.search(/[.!?]\s|[.!?]$/);
+            const nextSentence = nextEnd >= 0
+              ? nextText.slice(0, nextEnd + 1)
+              : nextText;
+
+            const tempSpan = document.createElement('span');
+            tempSpan.style.position = 'absolute';
+            tempSpan.style.visibility = 'hidden';
+            tempSpan.style.whiteSpace = 'nowrap';
+            tempSpan.style.left = '0';
+            tempSpan.style.top = '-9999px';
+            tempSpan.textContent = nextSentence;
+            bodyEl.appendChild(tempSpan);
+            const nextWidth = tempSpan.getBoundingClientRect().width;
+            bodyEl.removeChild(tempSpan);
+
+            // 3) 문장 성격 분석 + 비율 판단
+            const fitRatio = remainingWidth / nextWidth;
+            const nextTrimmed = nextSentence.trimStart();
+
+            // 접속사 목록
+            const connectors = ['그런데', '하지만', '그래서', '그러나', '다만', '즉', '또한', '그리고'];
+            const startsWithConnector = connectors.some(c => nextTrimmed.startsWith(c));
+
+            // 다음 문장이 짧음 (줄의 35% 미만) → 혼자 한 줄이면 허전 → 이어 씀
+            if (nextWidth < containerWidth * 0.35) {
+              continue;
+            }
+
+            // 접속사로 시작 + 현재 문장이 짧음 (줄의 40% 미만 사용) → 이어 씀
+            if (startsWithConnector && (containerWidth - remainingWidth) < containerWidth * 0.4) {
+              continue;
+            }
+
+            // 기존 fitRatio 판단
+            if (fitRatio < 0.7) {
+              breaks.push({ node: tNode, offset: punctEnd + 2 });
+            }
+          }
+        }
+
+        for (let i = breaks.length - 1; i >= 0; i--) {
+          const { node, offset } = breaks[i];
+          if (offset < node.textContent.length) {
+            const after = node.splitText(offset);
+            node.parentNode.insertBefore(document.createElement('br'), after);
+          }
+        }
+
+        return breaks.length > 0;
+      });
+      if (!changed) break;
+    }
 
     const outPath = path.join(outputDir, `slide_${slideNumber}.png`);
     await page.screenshot({ path: outPath, type: "png" });
@@ -104,6 +231,8 @@ async function main() {
   const outputDir = path.resolve(args.output || path.join(ROOT, "output"));
   const accentColor = args.accent || templateConfig.accent_color || "#7A9CC6";
   const accountName = args.account || config.instagram;
+  const themeName = args.theme || config.defaults.theme || "dark";
+  const theme = (config.themes && config.themes[themeName]) || config.themes.dark;
 
   const slides = loadSlides(slidesPath);
 
@@ -119,7 +248,7 @@ async function main() {
     }
   }
 
-  await renderSlides(slides, { style, outputDir, accentColor, accountName, config });
+  await renderSlides(slides, { style, outputDir, accentColor, accountName, config, theme });
 }
 
 main().catch((err) => {

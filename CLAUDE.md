@@ -22,9 +22,10 @@ Instagram 카드뉴스를 자동 생성하는 시스템. Claude Code가 오케�
 
 | 항목 | 값 |
 |------|-----|
-| 슬라이드 수 | 8장 |
+| 슬라이드 수 | 8~10장 (기본 8장) |
 | 템플릿 | nostalgia |
 | 악센트 색상 | #7A9CC6 |
+| 테마 | dark (기본), light |
 | 계정명 | ai_nostalgia |
 | 이미지 크기 | 1080x1350px |
 | 설정 파일 | `config.json` |
@@ -84,6 +85,26 @@ JSON 배열. 각 요소는 하나의 슬라이드.
 | `{{total_slides}}` | 전체 슬라이드 수 |
 | `{{accent_color}}` | CLI --accent 값 |
 | `{{account_name}}` | CLI --account 값 |
+| `{{theme_bg}}` | 테마 배경색 |
+| `{{theme_card_bg}}` | 테마 카드 배경색 |
+| `{{theme_text}}` | 테마 주 텍스트색 |
+| `{{theme_text_secondary}}` | 테마 보조 텍스트색 |
+| `{{theme_text_tertiary}}` | 테마 삼차 텍스트색 |
+| `{{theme_text_meta}}` | 테마 메타 텍스트색 |
+
+### 테마 시스템
+
+`--theme` 옵션으로 다크/라이트 모드를 전환한다. 기본값은 `config.json`의 `defaults.theme` (dark).
+
+```bash
+# 다크 모드 (기본)
+node scripts/render.js --theme dark
+
+# 라이트 모드
+node scripts/render.js --theme light
+```
+
+테마 색상 정의는 `config.json`의 `themes` 객체에서 관리한다. 새 테마 추가 시 `themes`에 키를 추가하면 된다.
 
 ### 텍스트 규칙
 
@@ -134,7 +155,7 @@ JSON 배열. 각 요소는 하나의 슬라이드.
 | 필드 | 필수 | 설명 |
 |------|------|------|
 | headline | O | CTA 메시지 (질문형 권장) |
-| image_url | O | 마스코트 이미지 (고정: "assets/brand/POLPOLP.png") |
+| image_url | O | 마스코트 이미지 (고정: "assets/brand/POLPOL.png") |
 | cta_text | O | 버튼 텍스트 (악센트색 배경, 흰색 글자) |
 
 ### 6. content-image
@@ -179,7 +200,7 @@ JSON 배열. 각 요소는 하나의 슬라이드.
 | subtext | - | 출처 등 부가 텍스트 |
 
 ### 10. content-split
-좌우 비교. VS 배지 포함.
+좌우 비교. 왼쪽(과거)은 회색 border, 오른쪽(현재)은 악센트색 border로 시각 구분.
 
 | 필드 | 필수 | 설명 |
 |------|------|------|

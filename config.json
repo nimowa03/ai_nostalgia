@@ -2,8 +2,10 @@
   "brand": "AI 노스탤지어",
   "instagram": "ai_nostalgia",
   "defaults": {
-    "slide_count": 8,
+    "slide_count_default": 8,
+    "slide_count_max": 10,
     "template": "nostalgia",
+    "theme": "dark",
     "dimensions": {
       "width": 1080,
       "height": 1350
@@ -14,6 +16,34 @@
       "description": "노스탤지어 브랜드 커스텀",
       "accent_color": "#7A9CC6",
       "background": "light-gray"
+    }
+  },
+  "themes": {
+    "dark": {
+      "bg": "#1A1A1A",
+      "card_bg": "#2A2A2A",
+      "text": "#FFFFFF",
+      "text_secondary": "#DDD",
+      "text_tertiary": "#777",
+      "text_meta": "#555",
+      "overlay_start": "rgba(0,0,0,0.75)",
+      "overlay_mid": "rgba(0,0,0,0.15)",
+      "overlay_end": "rgba(0,0,0,0.05)",
+      "overlay_text": "rgba(255,255,255,0.85)",
+      "overlay_text_accent": "rgba(255,255,255,0.8)"
+    },
+    "light": {
+      "bg": "#F5F5F5",
+      "card_bg": "#FFFFFF",
+      "text": "#1A1A1A",
+      "text_secondary": "#444",
+      "text_tertiary": "#888",
+      "text_meta": "#AAA",
+      "overlay_start": "rgba(255,255,255,0.85)",
+      "overlay_mid": "rgba(255,255,255,0.2)",
+      "overlay_end": "rgba(255,255,255,0.05)",
+      "overlay_text": "rgba(0,0,0,0.85)",
+      "overlay_text_accent": "rgba(0,0,0,0.7)"
     }
   }
 }

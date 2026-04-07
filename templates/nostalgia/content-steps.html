@@ -8,7 +8,7 @@
 body {
   width: 1080px; height: 1350px; overflow: hidden;
   font-family: 'Pretendard', sans-serif;
-  background: #1A1A1A; color: #FFFFFF;
+  background: {{theme_bg}}; color: {{theme_text}};
   display: flex; flex-direction: column; justify-content: center;
   padding: 60px;
   padding-top: 550px;
@@ -18,13 +18,13 @@ body {
 .account {
   z-index: 2;
   position: absolute; top: 48px; left: 60px;
-  font-size: 22px; font-weight: 500; color: #777;
+  font-size: 22px; font-weight: 500; color: {{theme_text_tertiary}};
   display: flex; align-items: center; gap: 8px;
 }
 .slide-num {
   z-index: 2;
   position: absolute; top: 48px; right: 60px;
-  font-size: 20px; font-weight: 600; color: #555;
+  font-size: 20px; font-weight: 600; color: {{theme_text_meta}};
 }
 .headline {
   position: relative; z-index: 2;
@@ -33,7 +33,7 @@ body {
 }
 .steps { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 2; }
 .step {
-  background: #2A2A2A; border-radius: 20px;
+  background: {{theme_card_bg}}; border-radius: 20px;
   padding: 32px 36px;
   display: flex; align-items: flex-start; gap: 24px;
 }
@@ -46,7 +46,8 @@ body {
 }
 .step-text {
   font-size: 30px; font-weight: 500; line-height: 1.6;
-  color: #EEE; padding-top: 6px;
+  letter-spacing: -0.3px;
+  color: {{theme_text_secondary}}; padding-top: 6px;
 }
 .slide-image {
   position: absolute;

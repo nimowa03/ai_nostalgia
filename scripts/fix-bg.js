@@ -4,11 +4,26 @@ const sharp = require("sharp");
 
 const ROOT = path.resolve(__dirname, "..");
 
-// 슬라이드 배경색: #1A1A1A = RGB(26, 26, 26)
-const TARGET_R = 26, TARGET_G = 26, TARGET_B = 26;
+// 기본 배경색: #1A1A1A = RGB(26, 26, 26)
+const DEFAULT_TARGET = { r: 26, g: 26, b: 26 };
 
-// 이 범위 안의 어두운 픽셀을 배경색으로 교체
-const THRESHOLD = 45;
+// 어두운 픽셀 판별 임계값
+const DARK_THRESHOLD = 45;
+// 밝은 픽셀 판별 임계값 (라이트 모드, 220 이상만 배경으로 판단하여 일러스트 보호)
+const LIGHT_THRESHOLD = 220;
+
+function parseHexColor(hex) {
+  hex = hex.replace("#", "");
+  return {
+    r: parseInt(hex.substring(0, 2), 16),
+    g: parseInt(hex.substring(2, 4), 16),
+    b: parseInt(hex.substring(4, 6), 16),
+  };
+}
+
+function isLightColor(rgb) {
+  return rgb.r > 220 && rgb.g > 220 && rgb.b > 220;
+}
 
 function parseArgs(argv) {
   const args = {};
@@ -21,7 +36,10 @@ function parseArgs(argv) {
   return args;
 }
 
-async function fixBackground(inputPath, outputPath) {
+async function fixBackground(inputPath, outputPath, targetHex) {
+  const target = targetHex ? parseHexColor(targetHex) : DEFAULT_TARGET;
+  const light = isLightColor(target);
+
   const image = sharp(inputPath);
   const { width, height, channels } = await image.metadata();
 
@@ -36,13 +54,22 @@ async function fixBackground(inputPath, outputPath) {
   for (let i = 0; i < data.length; i += ch) {
     const r = data[i], g = data[i + 1], b = data[i + 2];
 
-    // 어두운 픽셀 판별: RGB 각각이 threshold 이하
-    if (r <= THRESHOLD && g <= THRESHOLD && b <= THRESHOLD) {
-      data[i] = TARGET_R;
-      data[i + 1] = TARGET_G;
-      data[i + 2] = TARGET_B;
-      // 알파 채널은 유지
-      replaced++;
+    if (light) {
+      // 라이트 모드: 밝은 픽셀을 타겟색으로 교체
+      if (r >= LIGHT_THRESHOLD && g >= LIGHT_THRESHOLD && b >= LIGHT_THRESHOLD) {
+        data[i] = target.r;
+        data[i + 1] = target.g;
+        data[i + 2] = target.b;
+        replaced++;
+      }
+    } else {
+      // 다크 모드: 어두운 픽셀을 타겟색으로 교체
+      if (r <= DARK_THRESHOLD && g <= DARK_THRESHOLD && b <= DARK_THRESHOLD) {
+        data[i] = target.r;
+        data[i + 1] = target.g;
+        data[i + 2] = target.b;
+        replaced++;
+      }
     }
   }
 
@@ -69,13 +96,14 @@ async function main() {
     return;
   }
 
-  console.log(`${files.length}개 이미지 배경색 보정 (→ #1A1A1A)\n`);
+  const bgColor = args.bg || "#1A1A1A";
+  console.log(`${files.length}개 이미지 배경색 보정 (→ ${bgColor})\n`);
 
   for (const file of files) {
     const inputPath = path.join(inputDir, file);
     const outputPath = path.join(outputDir, file);
     console.log(`[${file}]`);
-    await fixBackground(inputPath, outputPath);
+    await fixBackground(inputPath, outputPath, bgColor);
   }
 
   console.log("\n완료!");

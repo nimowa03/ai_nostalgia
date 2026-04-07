@@ -10,17 +10,21 @@ const MODEL_PRO = "gemini-3-pro-image-preview";
 const MODEL_FLASH = "gemini-2.5-flash-image";
 const MODEL = process.env.USE_FLASH === "1" ? MODEL_FLASH : MODEL_PRO;
 
-function loadAccentColor() {
+function loadConfig() {
   const configPath = path.join(ROOT, "config.json");
   if (fs.existsSync(configPath)) {
-    const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
-    const templateName = config.defaults?.template || "nostalgia";
-    return config.templates?.[templateName]?.accent_color || "#7A9CC6";
+    return JSON.parse(fs.readFileSync(configPath, "utf-8"));
   }
-  return "#7A9CC6";
+  return {};
 }
 
-function buildPromptTemplate(accentColor) {
+function loadAccentColor(config) {
+  const templateName = config.defaults?.template || "nostalgia";
+  return config.templates?.[templateName]?.accent_color || "#7A9CC6";
+}
+
+function buildPromptTemplate(accentColor, bgColor) {
+  const bgDesc = bgColor === "#F5F5F5" ? `on ${bgColor} light gray background` : `on ${bgColor} dark charcoal background`;
   return [
     "minimalist vector illustration",
     "clean lines",
@@ -28,7 +32,7 @@ function buildPromptTemplate(accentColor) {
     "soft shadows",
     "professional tech style",
     `muted purple and blue tones matching ${accentColor}`,
-    "on #1A1A1A dark charcoal background",
+    bgDesc,
     "centered composition",
     "single focal object",
     "large negative space on top and bottom for text overlay",
@@ -157,10 +161,14 @@ async function main() {
     ? args.only.split(",").map((n) => parseInt(n.trim(), 10))
     : null;
 
-  // config에서 accent_color 로드 → 프롬프트 템플릿 생성
-  const accentColor = args.accent || loadAccentColor();
-  const PROMPT_TEMPLATE = buildPromptTemplate(accentColor);
-  console.log(`악센트 색상: ${accentColor}\n`);
+  // config 로드 → 테마 + 프롬프트 템플릿 생성
+  const config = loadConfig();
+  const accentColor = args.accent || loadAccentColor(config);
+  const themeName = args.theme || config.defaults?.theme || "dark";
+  const theme = config.themes?.[themeName] || config.themes?.dark || {};
+  const bgColor = theme.bg || "#1A1A1A";
+  const PROMPT_TEMPLATE = buildPromptTemplate(accentColor, bgColor);
+  console.log(`악센트 색상: ${accentColor} | 테마: ${themeName} (배경: ${bgColor})\n`);
 
   // slides.json 로드
   const slides = JSON.parse(fs.readFileSync(slidesPath, "utf-8"));
@@ -214,9 +222,9 @@ async function main() {
       const filePath = path.join(outputDir, filename);
       fs.writeFileSync(filePath, imageBuffer);
 
-      // 배경색 보정 (#1A1A1A 통일)
-      console.log(`  배경색 보정 중...`);
-      await fixBackground(filePath, filePath);
+      // 배경색 보정 (테마 배경색으로 통일)
+      console.log(`  배경색 보정 중 (→ ${bgColor})...`);
+      await fixBackground(filePath, filePath, bgColor);
 
       // image-map 업데이트
       imageMap[String(slideNum)] = {

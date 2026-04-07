@@ -41,7 +41,8 @@ Phase 3: 렌더링~아카이브 (자동) ─────────────
 | 명령 | 설명 |
 |------|------|
 | `/ep "주제" --cover 파일명` | 전체 파이프라인 (커버 이미지 인라인 지정) |
-| `/ep "주제"` | 전체 파이프라인 (커버는 assets/covers/에서 선택) |
+| `/ep "주제" --theme light` | 전체 파이프라인 (라이트 모드) |
+| `/ep "주제"` | 전체 파이프라인 (커버는 assets/covers/에서 선택, 테마는 config 기본값) |
 | `/ep bypass` | Phase 2+3 (workspace 재료 준비된 상태) |
 | `/ep research 주제` | 리서치 모듈만 |
 | `/ep copy` | 대본 모듈만 (research.md 필요) |
@@ -97,12 +98,12 @@ Serper API로 "그때"와 "지금" 양쪽 팩트를 검색·교차 검증한다.
 2. 내부 검수 (후킹 7점 이상 + 주요 지적 0건 + 🔴 채널 정체성 WHY 체크) — 미통과 시 자동 수정 (최대 2회)
 3. 산출물: `workspace/slides.json`
 
-**8장 CTA 고정** (매 에피소드 동일):
+**CTA 고정 (항상 마지막 장)** — 매 에피소드 동일:
 ```json
 {
   "type": "cta",
   "headline": "익숙한 과거로 시작해\nAI의 오늘을 전합니다",
-  "image_url": "assets/brand/POLPOLP.png",
+  "image_url": "assets/brand/POLPOL.png",
   "cta_text": "팔로우하기"
 }
 ```
@@ -133,7 +134,7 @@ Serper API로 "그때"와 "지금" 양쪽 팩트를 검색·교차 검증한다.
 📡 지금: [포인트 1~3] (출처 포함)
 🔗 연결: [공통 본질]
 
-### 대본 (8장)
+### 대본 (8~10장, 슬라이드 수 결정 사유 포함)
 ### 1장 (cover)
 - headline: [내용]
 - subtext: EP.{N} [주제]
@@ -147,7 +148,7 @@ Serper API로 "그때"와 "지금" 양쪽 팩트를 검색·교차 검증한다.
 - **생성될 이미지**: [한글 묘사]
 - **영문 프롬프트**: `[전체 프롬프트]`
 
-...(8장까지)...
+...(마지막 장까지)...
 
 **어떻게 할까요?**
 1. 전체 승인 → 이미지 생성 + 렌더링 + 아카이브 자동 실행
@@ -159,17 +160,22 @@ Serper API로 "그때"와 "지금" 양쪽 팩트를 검색·교차 검증한다.
 
 ---
 
-## Phase 2: 이미지 생성
+## Phase 2: 이미지 처리
 
 확인 1 승인 후 자동 실행.
 
-### ⑥ 커버 그라데이션
-커버 이미지가 지정된 경우 sharp로 #1A1A1A 그라데이션 → `images/{파일명}_gradient.png`
+### ⑥ 커버 그라데이션 (항상 실행)
+커버 이미지가 지정된 경우 sharp로 테마 배경색 그라데이션 → `images/{파일명}_gradient.png`
+- 다크 모드: #1A1A1A 그라데이션
+- 라이트 모드: #F5F5F5 그라데이션
 slides.json 1장 image_url 업데이트.
 
-### ⑦ 나노바나나 이미지 생성
+**⚠️ 이 단계는 `--no-images` 와 무관하게 항상 실행한다.** 커버 그라데이션은 AI 이미지 생성이 아니라 sharp 후처리이므로 건너뛰면 안 된다.
+
+### ⑦ 나노바나나 이미지 생성 (`--no-images` 시 건너뜀)
 ```bash
-node scripts/generate-images.js --slides workspace/slides.json --output images/ --image-map workspace/image-map.json
+node scripts/generate-images.js --slides workspace/slides.json --output images/ --image-map workspace/image-map.json --theme {theme}
+# {theme}: 사용자가 지정한 테마. 프롬프트 배경색과 배경 보정에 반영됨.
 ```
 
 ### ✅ 확인 2: 생성된 이미지 확인
@@ -203,12 +209,19 @@ node scripts/generate-images.js --slides workspace/slides.json --output images/ 
 
 ### ⑧ 렌더링
 ```bash
-node scripts/render.js --slides workspace/slides.json --style nostalgia --output output/ --accent "#7A9CC6" --account "ai_nostalgia"
+node scripts/render.js --slides workspace/slides.json --style nostalgia --output output/ --accent "#7A9CC6" --account "ai_nostalgia" --theme {theme}
+# {theme}: 사용자가 지정한 테마 (dark 또는 light). 미지정 시 config.json defaults.theme 사용.
 ```
 
 ### ⑨ 품질 검토 (자동)
-output/ PNG를 읽어 가독성, 텍스트 잘림, 흐름 검토.
-심각한 문제 → slides.json 수정 + 재렌더링 (최대 1회).
+
+**줄바꿈**: render.js 문장 인식 시스템이 렌더링 시 자동 처리 (3단계: 따옴표 보호 → 문장 성격 분석 → fitRatio < 0.7, 멀티패스 3회).
+
+**가독성 검수**: 렌더링 후 `node scripts/audit-readability.js` 실행.
+- 본문 줄 수, 마지막 줄 너비, 문장 길이, 오버플로, 텍스트 면적 비율 자동 측정
+- Error → slides.json 수정 + 재렌더링 (최대 1회)
+- Warning → 로그 확인 후 판단
+- output/ PNG도 읽어 시각적 흐름 검토
 
 ### ⑩ 캡션 생성
 
@@ -227,7 +240,7 @@ node scripts/archive.js --slides workspace/slides.json --output output/ --images
 ✅ EP{N} 완료
 
 📁 EP/EP{N}/
-  - 카드뉴스 8장
+  - 카드뉴스 {N}장
   - 캡션: caption.txt
   - 에셋: Asset/
 

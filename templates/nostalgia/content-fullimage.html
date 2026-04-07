@@ -19,12 +19,12 @@ body {
 }
 .overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.05) 100%);
+  background: linear-gradient(to top, {{theme_overlay_start}} 0%, {{theme_overlay_mid}} 50%, {{theme_overlay_end}} 100%);
 }
 .highlight { background: linear-gradient(to top, {{accent_color}}55 40%, transparent 40%); padding: 0 4px; }
 .account {
   position: absolute; top: 48px; left: 60px;
-  font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.8);
+  font-size: 22px; font-weight: 500; color: {{theme_overlay_text_accent}};
   display: flex; align-items: center; gap: 8px;
   z-index: 2;
 }
@@ -47,7 +47,8 @@ body {
 }
 .body {
   font-size: 28px; font-weight: 400; line-height: 1.7;
-  color: rgba(255,255,255,0.85);
+  letter-spacing: -0.3px;
+  color: {{theme_overlay_text}};
 }
 .divider {
   width: 60px; height: 3px;
